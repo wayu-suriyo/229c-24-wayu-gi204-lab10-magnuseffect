@@ -1,19 +1,21 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class TorqueRotate : MonoBehaviour
 {
-    public float torquePower = 5f;
-    Rigidbody rb;
+    public float torquePower = 0f;
+    private Rigidbody rb;
 
-    void Start() 
-    { 
+    void Start()
+    {
         rb = GetComponent<Rigidbody>();
     }
+
     void FixedUpdate()
     {
-        if (Input.GetKey(KeyCode.D))
+        if (Keyboard.current.dKey.isPressed)
         {
-            rb.AddTorque(0, 0, torquePower);
+            rb.AddTorque(Vector3.right * torquePower);
         }
     }
 }
